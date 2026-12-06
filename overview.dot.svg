@@ -19,7 +19,7 @@
 <g id="node2" class="node">
 <title>mintomic</title>
 <g id="a_node2"><a xlink:href="https://github.com/mulle-concurrent/mintomic" xlink:title="mintomic">
-<polygon fill="lightgrey" stroke="black" points="82.75,-36 0,-36 0,0 82.75,0 82.75,-36"/>
+<polygon fill="yellow" stroke="black" points="82.75,-36 0,-36 0,0 82.75,0 82.75,-36"/>
 <text xml:space="preserve" text-anchor="middle" x="41.38" y="-13.32" font-family="Times,serif" font-size="14.00">mintomic</text>
 </a>
 </g>
