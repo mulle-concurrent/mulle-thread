@@ -71,7 +71,7 @@ once/recursive-mutex functions.
 #### Version and configuration defines
 
 ```c
-#define MULLE__THREAD_VERSION  ((4UL << 20) | (11 << 8) | 0)
+#define MULLE__THREAD_VERSION  ((4UL << 20) | (11 << 8) | 1)
 
 #define MULLE_THREAD_MUTEX_NEEDS_DONE   1
 #define MULLE_THREAD_COND_NEEDS_DONE    1 // for the future

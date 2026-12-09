@@ -1,3 +1,18 @@
+### 4.11.1
+
+
+
+* cover both mulle-thread.h and mulle-atomic.h with verbatim signatures, backend selection rules (C11 / pthreads / Windows) and the `0`-on-success convention
+* document all once-init variants, the DATA/BUSY/DONE protocol, the recursive once, and the mutex/recursive-mutex scoped macros including their `return` pitfalls
+* spell out the normalized signatures that differ from pthreads `(`mulle_thread_create`` handle last, ``mulle_thread_join`` returns the value cannnot be, TSS callback by value vs. pointer)
+* expand the atomics section with CAS/weak-CAS naming, ordering guarantees, the intended ``intptr_t`` vs. pointer distinction, and the memory barrier's role in the once publish protocol
+* add guidance on TSS destructors, ``MULLE_THREAD_CALL`,` ``MULLE_THREAD_USE_PTHREADS`` for sanitizer builds, and reference-counting via ``mulle_atomic_pointer_t``
+* fix the once-init example to use ``mulle_thread_once_call`` with user data
+
+
+
+* Point the install instructions at the current mulle-sde documentation site
+
 ## 4.11.0
 
 
