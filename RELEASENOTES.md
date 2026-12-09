@@ -1,39 +1,16 @@
 ## 4.11.0
 
 
+* cover both mulle-thread.h and mulle-atomic.h with verbatim signatures, backend selection rules (C11 / pthreads / Windows) and the `0`-on-success convention
+* document all once-init variants, the DATA/BUSY/DONE protocol, the recursive once, and the mutex/recursive-mutex scoped macros including their `return` pitfalls
+* spell out the normalized signatures that differ from pthreads `(`mulle_thread_create`` handle last, ``mulle_thread_join`` returns the value cannnot be, TSS callback by value vs. pointer)
+* expand the atomics section with CAS/weak-CAS naming, ordering guarantees, the intended ``intptr_t`` vs. pointer distinction, and the memory barrier's role in the once publish protocol
+* add guidance on TSS destructors, ``MULLE_THREAD_CALL`,` ``MULLE_THREAD_USE_PTHREADS`` for sanitizer builds, and reference-counting via ``mulle_atomic_pointer_t``
+* fix the once-init example to use ``mulle_thread_once_call`` with user data
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-* document automatic backend selection (C11, pthreads, Windows) and when pthreads is forced (DragonFly, Cosmopolitan, ThreadSanitizer)
-* clarify the 0-on-success/`-1`-on-failure convention and normalized argument order across backends
-* document the scoped ``mulle_thread_mutex_do`` / ``recursive_mutex_do`` / ``once_do`` macros and their `return`/nesting pitfalls
-* describe recursive-once ownership by thread id and the blocking vs non-blocking once variants
-* expand atomic docs: acquire/relaxed variants, `(address, value, expect)` CAS order, and separate intptr counters
-* note ``mulle_thread_return()`` and Windows TSS destructor flushing, plus Windows-only TSS lifecycle calls
-* add runnable examples for threads, recursive mutex, once-init, TSS, condition variables, and atomics
-
-
-
-feature: add ``mulle_atomic_intptr_t`` for integer counters
-
-* new ``mulle_atomic_intptr_t`` atomic type for counters, statistics and other plain integers
-* ``_mulle_atomic_intptr_read/write/increment/decrement/add`` relaxed and nonatomic accessors, all returning the previous value
-* ``_mulle_atomic_intptr_add_relaxed`` deliberately differs from the pointer variant by returning the previous value
-* a forgotten `&` on the integer type is now a compile error (`-Wint-conversion`) instead of a silent load-and-pass crash
-* ThreadSanitizer builds now auto-select the pthreads backend, and the unavoidable standalone fence warning is silenced
-* cosmopolitan selects the pthreads backend, whose ``<threads.h>`` lacks ``mtx_t`/`tss_t``
+* Point the install instructions at the current mulle-sde documentation site
 
 
 ## 4.10.0

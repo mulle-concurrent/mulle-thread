@@ -12,3 +12,21 @@ export PROJECT_SOURCE_DIR="src"
 
 export PROJECT_TYPE="library"
 
+#
+#
+#
+export TEST_PROJECT_URL="/home/src/release/mulle-objc-0.40/mulle-concurrent"
+
+
+#
+#
+#
+export TEST_PROJECT_NODETYPE="git"
+
+
+#
+#
+#
+export TEST_PROJECT_TAG=""
+
+

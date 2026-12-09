@@ -20,8 +20,7 @@
       "src/mulle-thread.h",
       "src/reflect/_mulle-thread-include-private.h",
       "src/reflect/_mulle-thread-include.h",
-      "src/reflect/_mulle-thread-provide.h",
-      "src/reflect/_mulle-thread-versioncheck.h"
+      "src/reflect/_mulle-thread-provide.h"
    ],
    "dependencies" : {
       "mulle-c/mulle-c11": "*",
