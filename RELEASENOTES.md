@@ -1,6 +1,10 @@
 ### 4.11.1
 
 
+* Dependency libraries are no longer resolved outside the link phase, avoiding spurious `"MULLE__FOO__LIBRARY` was not found" configure failures in parallel multi-phase crafts
+* Header-only (INTERFACE) libraries now clear `LIBRARY_COMPILE_TARGET` and `LIBRARY_LINK_TARGET,` letting callers detect them and skip `target_*()` personalization that would otherwise fail
+
+
 
 * cover both mulle-thread.h and mulle-atomic.h with verbatim signatures, backend selection rules (C11 / pthreads / Windows) and the `0`-on-success convention
 * document all once-init variants, the DATA/BUSY/DONE protocol, the recursive once, and the mutex/recursive-mutex scoped macros including their `return` pitfalls
