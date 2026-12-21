@@ -44,6 +44,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+
+// The Microsoft SDK basetyps.h defines `interface` as `struct` even when
+// compiling Objective-C, which turns `@interface` into `@struct`.
+#ifdef __OBJC__
+# undef interface
+#endif
+
 #include <process.h>
 #include <errno.h>
 #include <assert.h>
