@@ -47,6 +47,7 @@
 #include <process.h>
 #include <errno.h>
 #include <assert.h>
+#include <time.h>
 
 typedef unsigned int   mulle_thread_rval_t;
 
